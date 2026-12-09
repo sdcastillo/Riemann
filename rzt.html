@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Samuel Castillo">
+  <meta name="description" content="Samuel Castillo’s notes on the Riemann Hypothesis, the zeta function, P vs NP, and the 2026 verification of the Lean proof.">
+  <title>The Riemann Hypothesis &amp; P vs NP | Predictive Insights AI</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0e1118;
+      --panel: #171d29;
+      --ink: #f7f3e9;
+      --muted: #c9cdd7;
+      --gold: #f2cb78;
+      --line: #394356;
+      --radius: 1.15rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+
+    .wrap { width: min(72rem, calc(100% - 2rem)); margin-inline: auto; }
+    .reading { max-width: 70ch; }
+    a { color: var(--gold); text-underline-offset: .2em; }
+    a:hover { color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+    .sr-only, .skip:not(:focus) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .skip:focus {
+      position: absolute;
+      z-index: 1;
+      top: .75rem;
+      left: .75rem;
+      padding: .5rem .85rem;
+      background: var(--bg);
+    }
+
+    .brand { display: inline-block; margin-block: 1.25rem; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: center;
+      gap: 2rem;
+      padding: clamp(1.25rem, 5vw, 4rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: radial-gradient(ellipse at 88% 30%, #263551, var(--panel) 65%);
+    }
+
+    .eyebrow, .date, .byline { color: var(--gold); }
+    .eyebrow {
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      font-family: Georgia, serif;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+    h1 { margin: .4rem 0 .75rem; font-size: clamp(2.2rem, 6vw, 4.5rem); }
+    h2 { margin: 0 0 1rem; font-size: clamp(1.7rem, 4vw, 2.45rem); }
+    h3 { margin: 0 0 .5rem; line-height: 1.3; }
+    p { margin: .6rem 0 1rem; }
+    .lede, figcaption, footer { color: var(--muted); }
+    .byline { font-family: Georgia, serif; font-size: 1.25rem; }
+    figure { min-width: 0; margin: 0; }
+    svg { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: .55rem; font-size: .88rem; }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem 1.25rem;
+      padding: 0;
+      margin: 1.2rem 0;
+      list-style: none;
+    }
+
+    main > section { margin-block: clamp(2.5rem, 6vw, 4.5rem); }
+    .callout, .card, .formula {
+      padding: 1.1rem 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+    .callout { border-inline-start: .25rem solid var(--gold); }
+    .callout p, .card p:last-child { margin-bottom: 0; }
+
+    .timeline { padding: 0; list-style: none; }
+    .timeline > li { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+    .date { display: block; margin-bottom: .35rem; font-size: .88rem; }
+    .table-wrap { overflow-x: auto; margin-block: 1rem; }
+    table { width: 100%; border-collapse: collapse; }
+    caption { text-align: left; color: var(--muted); padding-bottom: .55rem; }
+    th, td { padding: .6rem .75rem; border-bottom: 1px solid var(--line); }
+    th:first-child { text-align: left; }
+    th:not(:first-child), td { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .formula { font-size: clamp(1.12rem, 3vw, 1.5rem); }
+    .formula math { font-size: 1em; }
+    .formula .condition { display: inline-block; margin-inline-start: .6rem; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+
+    footer { border-top: 1px solid var(--line); padding-block: 1.25rem 2rem; }
+
+    @media (max-width: 46rem) {
+      .hero, .cards { grid-template-columns: 1fr; }
+      .hero figure { max-width: 26rem; }
+    }
+
+    @media print {
+      :root { color-scheme: light; --bg: white; --panel: white; --ink: black;
+        --muted: #333; --gold: #222; --line: #999; }
+      .wrap { width: 100%; }
+      .hero { display: block; background: none; }
+      .hero figure, nav, .skip { display: none; }
+      h2, h3 { break-after: avoid; }
+      tr, .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="wrap">
+    <a class="brand" href="/">Predictive Insights AI</a>
+
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Number theory · Computational complexity</p>
+        <h1>The Riemann Hypothesis &amp; P vs NP</h1>
+        <p class="byline">
+          <span class="sr-only">By Samuel Castillo</span>
+          <span lang="el" aria-hidden="true">Σαμυελ ΚαΣτιλλο</span>
+        </p>
+        <p class="lede">
+          What do the zeros of the zeta function tell us about primes?
+          And why can finding a solution be harder than checking one?
+        </p>
+      </div>
+
+      <figure>
+        <svg viewBox="0 0 400 255" role="img"
+             aria-labelledby="plane-title plane-desc">
+          <title id="plane-title">The critical line</title>
+          <desc id="plane-desc">
+            A schematic complex plane. The vertical line at real part one-half
+            is halfway between real parts zero and one.
+          </desc>
+          <rect x="74" y="24" width="252" height="184" rx="8"
+                fill="#101825" stroke="#71819c"/>
+          <path d="M 40 122 H 360" stroke="#9eabc0"/>
+          <path d="M 200 24 V 208" stroke="#f2cb78" stroke-width="2"
+                stroke-dasharray="6 5"/>
+          <g fill="#f2cb78">
+            <circle cx="200" cy="55" r="4"/>
+            <circle cx="200" cy="87" r="4"/>
+            <circle cx="200" cy="157" r="4"/>
+            <circle cx="200" cy="189" r="4"/>
+          </g>
+          <g fill="#f7f3e9" font-family="system-ui, sans-serif"
+             font-size="15" text-anchor="middle">
+            <text x="74" y="236">0</text>
+            <text x="200" y="236">Re(s) = ½</text>
+            <text x="326" y="236">1</text>
+          </g>
+        </svg>
+        <figcaption>Critical-line illustration; points are schematic, not plotted zero values.</figcaption>
+      </figure>
+    </div>
+
+    <nav aria-label="On this page">
+      <ul>
+        <li><a href="#news">2026 proof news</a></li>
+        <li><a href="#zeta">The zeta function</a></li>
+        <li><a href="#complexity">P vs NP</a></li>
+        <li><a href="#explore">Presentations &amp; resources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section id="news" aria-labelledby="news-title">
+      <h2 id="news-title">The Riemann proof: what was verified?</h2>
+      <p class="date">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+
+      <div class="callout reading">
+        <p>
+          The Lean and Mathlib teams certified the formal statement and proof
+          of the Riemann Hypothesis. Explaining the mathematical ideas in that
+          proof and awarding the Millennium Prize are separate matters.
+        </p>
+      </div>
+
+      <ol class="timeline reading">
+        <li>
+          <span class="date">20–21 November 2026</span>
+          <h3>A Claude-assisted proof passes independent checks</h3>
+          <p>
+            Levent Alpöge announced a proof developed with Claude and released
+            the argument in Lean, a computer proof assistant. The next day,
+            the Lean Focused Research Organization and the Mathlib Initiative
+            certified that the formal statement was the intended Riemann
+            Hypothesis and that the proof was correct. Alpöge’s announcement
+            also covers the generalization for Dirichlet <i>L</i>-functions.
+          </p>
+          <p>
+            <a href="https://alpo.ge/remark.pdf">Read Alpöge’s announcement (PDF)</a>
+            · <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Read the Lean and Mathlib verification statement</a>
+          </p>
+        </li>
+
+        <li>
+          <span class="date">Late November 2026</span>
+          <h3>Same headline results, much less code</h3>
+          <p>
+            Luke Sernau and colleagues released shorter versions of the Lean
+            formalization. Shorter code makes the formal proof easier to inspect;
+            it is not the same thing as a short mathematical exposition.
+          </p>
+
+          <div class="table-wrap" tabindex="0" role="region"
+               aria-label="Scrollable comparison of Lean versions">
+            <table>
+              <caption>Lean source counts; code lines exclude comments and blanks.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Version</th>
+                  <th scope="col">Total lines</th>
+                  <th scope="col">Code lines</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Original</th><td>17,374,215</td><td>15,531,759</td></tr>
+                <tr><th scope="row">Readable</th><td>477,124</td><td>299,902</td></tr>
+                <tr><th scope="row">Compact</th><td>112,827</td><td>76,149</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><a href="https://xenospectrum.com/en/riemann-hypothesis-fourth-power-criterion/">Line counts and verification notes</a></p>
+        </li>
+
+        <li>
+          <time class="date" datetime="2026-12-02">2 December 2026</time>
+          <h3>Olga Holtz gives a conditional route</h3>
+          <p>
+            Holtz’s preprint shows that a bound on certain weighted prime sums,
+            evaluated at fourth powers, would imply the ordinary Riemann
+            Hypothesis. The paper does not establish that bound, so it is
+            not a second completed proof.
+          </p>
+          <p><a href="https://arxiv.org/abs/2612.03144">Read <cite>The Riemann Hypothesis for humans</cite></a></p>
+        </li>
+
+        <li>
+          <time class="date" datetime="2026-12-04">4 December 2026</time>
+          <h3>Clay responds without announcing a prize</h3>
+          <p>
+            The Clay Mathematics Institute welcomed the formally verified
+            result and said it would follow the work toward rigorous human
+            understanding. Its statement did not announce a prize award.
+          </p>
+          <p><a href="https://www.claymath.org/news/millennium-prize-problems-update/">Read Clay’s Millennium Prize update</a></p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="zeta" aria-labelledby="zeta-title" class="reading">
+      <h2 id="zeta-title">From a sum to the critical line</h2>
+      <p>
+        The zeta function starts with a sum over positive integers.
+        This series converges when the real part of <i>s</i> is greater than 1.
+      </p>
+
+      <div class="formula">
+        <math display="inline">
+          <mrow>
+            <mi>ζ</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo>
+            <munderover>
+              <mo>∑</mo>
+              <mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow>
+              <mo>∞</mo>
+            </munderover>
+            <mfrac><mn>1</mn><msup><mi>n</mi><mi>s</mi></msup></mfrac>
+          </mrow>
+        </math>
+        <span class="condition">Re(<i>s</i>) &gt; 1</span>
+      </div>
+
+      <p>
+        In the same region, Euler’s product expresses the function as a product
+        over primes. Analytic continuation extends the function beyond the
+        region where the original series converges, with a pole at <i>s</i> = 1.
+      </p>
+      <p>
+        The Riemann Hypothesis says that every nontrivial zero of the extended
+        function lies on the vertical line Re(<i>s</i>) = ½. That line sits
+        halfway across the critical strip, between real parts 0 and 1.
+      </p>
+      <p><a href="https://dlmf.nist.gov/25.2">NIST reference: zeta function definitions and expansions</a></p>
+    </section>
+
+    <section id="complexity" aria-labelledby="complexity-title" class="reading">
+      <h2 id="complexity-title">P vs NP asks a different question</h2>
+      <p>
+        If a proposed solution to a decision problem can be checked in polynomial
+        time, can the problem itself also be solved in polynomial time? For
+        example, checking whether a supplied route visits every city exactly once
+        is different from finding such a route in the first place.
+      </p>
+      <p>
+        There’s a useful parallel between finding a proof and checking it, but
+        verifying the Riemann proof does not settle P vs NP. The latter remains
+        a separate open problem.
+      </p>
+      <p><a href="https://www.claymath.org/millennium/p-vs-np/">Read Clay’s introduction to P vs NP</a></p>
+    </section>
+
+    <section id="explore" aria-labelledby="explore-title">
+      <h2 id="explore-title">Presentations &amp; resources</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Sam Works on the Riemann Hypothesis</h3>
+          <p>Follow the connection between zeta zeros, oscillations, and the distribution of primes.</p>
+          <p><a href="/riemann">Open the presentation page</a></p>
+        </article>
+
+        <article class="card">
+          <h3>Can Quantum Computers Solve P vs NP?</h3>
+          <p>Explore quantum gates, runtime growth, and the distinction between verifying and solving.</p>
+          <p><a href="https://github.com/sdcastillo/Riemann">Open the project repository</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Samuel Castillo · Predictive Insights AI</p>
+  </footer>
+</body>
+</html>
