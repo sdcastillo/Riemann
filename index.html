@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Riemann hypothesis, its verified Lean proof and exact axiom dependencies, and Clay’s official prize status.">
+  <title>Riemann Hypothesis | SamWiki</title>
+  <style>
+    :root{color-scheme:light;--bg:#f4f6fa;--card:#fff;--ink:#17243a;--muted:#465772;--line:#cbd6e5;--link:#174e94;--tint:#e9f2ff;--hero:#142848;--paper:#eff5ff}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1.04rem/1.65 system-ui,-apple-system,sans-serif}
+    .wrap{width:min(100% - 2rem,60rem);margin-inline:auto}.hero{background:var(--hero);color:var(--paper);padding:2.5rem 0 2.8rem}
+    h1,h2,h3{line-height:1.15;text-wrap:balance}h1{font-size:clamp(2.4rem,8vw,4.7rem);margin:.45rem 0 .7rem;letter-spacing:-.05em}h2{font-size:clamp(1.55rem,4vw,2.1rem);margin:0 0 .8rem}h3{font-size:1.16rem;margin:.5rem 0 .35rem}
+    p{margin:.65rem 0}.eyebrow,.date{font-size:.84rem;font-weight:700;letter-spacing:.045em}.hero .date{color:#cbdcf5}.intro{font-size:1.18rem;max-width:49rem}.label{display:inline-block;border:1px solid #91afd9;border-radius:999px;padding:.2rem .7rem;font-size:.85rem}
+    .badges{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-top:1rem}.hero .verification-badge{display:inline-flex;align-items:center;gap:.35rem;border:1px solid #9de7bf;border-radius:999px;background:#d9ffea;color:#113e2a;padding:.25rem .75rem;font-size:.85rem;font-weight:700;text-decoration:none}.hero .verification-badge:hover{text-decoration:underline}.hero .verification-badge:focus-visible{outline-color:#d9ffea}.verification-badge svg{width:1em;height:1em;flex:none}
+    nav ul{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;list-style:none;padding:0;margin:1.35rem 0 0}a{color:var(--link);text-underline-offset:.18em}header a{color:#d8e9ff}a:focus-visible,pre:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    main{padding-block:1.4rem 2rem}section{background:var(--card);border:1px solid var(--line);border-radius:1rem;margin-bottom:1.1rem;padding:clamp(1rem,4vw,2rem);scroll-margin-top:1rem}.status{border-left:.35rem solid var(--link);background:var(--tint)}.meta{color:var(--muted)}
+    .timeline{list-style:none;padding:0;margin:0}.timeline li{border-top:1px solid var(--line);padding:.95rem 0}.timeline p:last-child{margin-bottom:0}.formula{font-size:clamp(1.12rem,4vw,1.42rem);font-family:Georgia,serif;background:var(--tint);padding:.65rem .85rem;border-radius:.5rem}
+    pre{background:var(--tint);border:1px solid var(--line);border-radius:.5rem;padding:.85rem;overflow:auto;line-height:1.55}code{font-family:ui-monospace,Consolas,monospace;font-size:.87em}pre code{font-size:.92em}
+    .source-list{padding-left:1.4rem}.source-list li{margin:.35rem 0}footer{padding-bottom:1.4rem;color:var(--muted);font-size:.9rem}.skip{position:absolute;top:-8rem;left:1rem;padding:.5rem;background:var(--card);z-index:1}.skip:focus{top:1rem}
+    @media print{body,.hero,section,.formula,pre,.hero .verification-badge{background:white;color:black}.hero .date,a,header a{color:black}section{break-inside:avoid}nav{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hero"><div class="wrap">
+    <p class="eyebrow">SamWiki / Analytic number theory</p>
+    <h1>The Riemann Hypothesis</h1>
+    <p class="intro">Every non-trivial zero of the Riemann zeta function lies on the vertical line with real part ½. Independent proof checkers have verified a formal proof of this statement.</p>
+    <p class="badges">
+      <a class="verification-badge" href="#updates"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Lean proof verified</a>
+      <span class="label">Level 4 · Painfully challenging</span>
+    </p>
+    <p class="date">Status snapshot <time datetime="2026-12-08">8 December 2026</time></p>
+    <nav aria-label="On this page"><ul>
+      <li><a href="#status">Current status</a></li><li><a href="#updates">Verification record</a></li><li><a href="#axioms">Axiom dependencies</a></li>
+      <li><a href="#hypothesis">What it says</a></li><li><a href="#primes">What it means for primes</a></li><li><a href="#reading">Notes and sources</a></li>
+    </ul></nav>
+  </div></header>
+  <main class="wrap" id="main">
+    <section class="status" id="status" aria-labelledby="status-title">
+      <h2 id="status-title">Formally verified; Clay still lists it as Active</h2>
+      <p>The <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean Focused Research Organization and Mathlib Initiative</a> verified both that Levent Alpöge’s formal proof states the classical Riemann hypothesis correctly and that the proof checks. Separate tools compared the theorem with Mathlib’s vetted formulation, and several independent proof checkers accepted the exported proof.</p>
+      <p>The <a href="https://www.claymath.org/millennium/riemann-hypothesis/">Clay Mathematics Institute’s problem page</a> still displayed “Active” on 8 December. Clay’s <a href="https://www.claymath.org/news/millennium-prize-problems-update/">4 December statement</a> acknowledged the formal verification and did not announce a prize award. Under <a href="https://www.claymath.org/millennium-problems/rules/">Clay’s rules</a>, a solution must appear in a qualifying outlet, at least two years must pass after publication, and the global mathematical community must generally accept it before Clay considers it for the prize.</p>
+    </section>
+    <section id="updates" aria-labelledby="updates-title">
+      <h2 id="updates-title">What independent checkers verified</h2>
+      <ol class="timeline">
+        <li><time class="date meta" datetime="2026-11-26">26 November 2026</time><h3>Two shorter editions passed verification</h3>
+          <p>Andrew Sutherland’s MIT logs record successful checks of both the compact and readable editions released on 25 November. The checkers validated five statements, including the classical Riemann hypothesis and the generalized hypothesis for Dirichlet <i>L</i>-functions. The compact edition passed the full suite on two machines. <a href="https://math.mit.edu/~drew/shortgrh/">Read the verification logs</a>.</p></li>
+        <li><time class="date meta" datetime="2026-11-21">21 November 2026</time><h3>The original proof matched the exact theorem</h3>
+          <p>Lean and Mathlib’s joint statement records that two separate tools matched the original theorem to Mathlib’s <code>RiemannHypothesis</code>. Lean’s own checker and independent implementations, including <code>con-leche</code> and <code>con-ron</code>, accepted the exported proof. This was a check of the argument for all non-trivial zeros, not a numerical search over a finite range. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Joint verification statement</a> · <a href="https://math.mit.edu/~drew/grh/">Independent logs for the original proof</a>.</p></li>
+      </ol>
+    </section>
+    <section id="axioms" aria-labelledby="axioms-title">
+      <h2 id="axioms-title">Exact axiom dependencies</h2>
+      <p>Each of the five checked theorems depends on exactly the same three Lean axioms: <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>. Lean’s <code>#print axioms</code> reports dependencies used directly or through other declarations. <a href="https://math.mit.edu/~drew/grh/audit.log">Original MIT audit log</a> · <a href="https://lean-lang.org/doc/reference/latest/Axioms/">Lean Language Reference</a>.</p>
+      <h3 id="signatures-title">Raw Lean signatures</h3>
+      <pre tabindex="0" aria-labelledby="signatures-title"><code>propext {a b : Prop} : (a ↔ b) → a = b
+
+Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Quot.sound.{u} {α : Sort u}
+  {r : α → α → Prop} {a b : α} :
+  r a b → Quot.mk r a = Quot.mk r b</code></pre>
+      <h3 id="audit-title">Raw audit output for the five theorems</h3>
+      <pre tabindex="0" aria-labelledby="audit-title"><code>'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]</code></pre>
+      <p>The audit lists 15 axioms present in the loaded environment. That is not the dependency count for the proof: none of the five solution theorems depends on <code>sorryAx</code>. The <code>sorry</code> placeholders are in the separate challenge export, not the verified solution. The two shorter editions also use only the same three axioms for their five theorems. <a href="https://math.mit.edu/~drew/grh/">Original export and audit</a> · <a href="https://math.mit.edu/~drew/shortgrh/">Shorter editions’ axiom audits</a>.</p>
+    </section>
+    <section id="hypothesis" aria-labelledby="hypothesis-title">
+      <h2 id="hypothesis-title">What the hypothesis says</h2>
+      <p>For a complex number <i>s</i> with real part greater than 1, the Riemann zeta function is the sum of reciprocal powers:</p>
+      <p class="formula">ζ(<i>s</i>) = 1 + 1/2<sup><i>s</i></sup> + 1/3<sup><i>s</i></sup> + ⋯</p>
+      <p>The function can be extended beyond that region, except at <i>s</i> = 1, where it has a pole. Its negative even integer zeros −2, −4, −6, … are called trivial. The verified theorem says that every other zero has real part exactly ½. On the complex plane, that is the vertical line halfway between real parts 0 and 1. <a href="https://www.claymath.org/millennium/riemann-hypothesis/">Clay’s mathematical overview</a>.</p>
+    </section>
+    <section id="primes" aria-labelledby="primes-title">
+      <h2 id="primes-title">A verified consequence for counting primes</h2>
+      <p>The Chebyshev function ψ(<i>x</i>) counts prime powers up to <i>x</i>, giving each power of a prime <i>p</i> weight log <i>p</i>. Its main term is <i>x</i>. Schoenfeld’s bound limits the gap between the weighted count and that main term:</p>
+      <p class="formula">|ψ(<i>x</i>) − <i>x</i>| &lt; √<i>x</i> (log <i>x</i>)<sup>2</sup> / (8π), for <i>x</i> ≥ 73.2.</p>
+      <p>Sutherland’s logs document successful Lean checks of both the equivalence between this bound and the Riemann hypothesis and the derivation of the bound from the compact proof. Here log denotes the natural logarithm. <a href="https://math.mit.edu/~drew/shortgrh/">Verification of Schoenfeld’s bound</a>.</p>
+    </section>
+    <section id="reading" aria-labelledby="reading-title">
+      <h2 id="reading-title">Notes and sources</h2>
+      <ul class="source-list">
+        <li><a href="riemann-zeta-notes.html">SamWiki’s zeta-function walkthrough</a> — background and visualizations, separate from the proof.</li>
+        <li><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean and Mathlib verification statement</a> — what was checked and how the theorem was matched.</li>
+        <li><a href="https://math.mit.edu/~drew/grh/">Original proof verification logs</a> and <a href="https://math.mit.edu/~drew/shortgrh/">shorter proof verification logs</a> — Andrew Sutherland, MIT.</li>
+        <li><a href="https://www.claymath.org/news/millennium-prize-problems-update/">Clay’s official statement</a> and <a href="https://www.claymath.org/millennium-problems/rules/">Millennium Prize rules</a>.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap">SamWiki · Status snapshot dated <time datetime="2026-12-08">8 December 2026</time>.</footer>
+</body>
+</html>
